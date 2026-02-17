@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-executive-950 text-executive-200 font-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-white tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-executive-primary to-executive-accent;
+  }
+
+  .glass-effect {
+    @apply bg-executive-900/70 backdrop-blur-md border border-white/10 shadow-xl shadow-black/20;
+  }
+
+  .animate-scanline {
+    animation: scanline 4s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(1000%);
+    }
+  }
+
+  .glow-border {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+    /* Blue glow */
+    animation: glow-pulse 2s infinite alternate;
+  }
+
+  @keyframes glow-pulse {
+    from {
+      box-shadow: 0 0 5px rgba(59, 130, 246, 0.1);
+    }
+
+    to {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+  }
+}
+
+/* Admin Dashboard Light Theme Overrides */
+.admin-layout,
+.admin-layout * {
+  color-scheme: light;
+}
+
+.admin-layout input,
+.admin-layout textarea,
+.admin-layout select,
+.admin-layout label {
+  background-color: transparent;
+  color: inherit;
+}
+
+.admin-layout input:not([type="checkbox"]):not([type="radio"]),
+.admin-layout textarea,
+.admin-layout select {
+  background-color: white;
+  color: #1f2937;
+}
+
+.admin-layout input::placeholder,
+.admin-layout textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Force white background on admin modals */
+.admin-layout [class*="bg-white"] {
+  background-color: white !important;
+}
+
+.admin-layout [class*="text-gray-900"] {
+  color: #111827 !important;
+}
+
+.admin-layout [class*="text-gray-700"] {
+  color: #374151 !important;
+}
+
+.admin-layout [class*="text-gray-600"] {
+  color: #4b5563 !important;
+}
+
+.admin-layout [class*="text-gray-500"] {
+  color: #6b7280 !important;
+}
